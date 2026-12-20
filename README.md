@@ -20,3 +20,10 @@
 - 현재 소스는 기본 동작을 재현한 초안입니다. Vault 제공자의 트랜잭션 특성, 동시성, 인벤토리 경합 등을 테스트해야 합니다.
 - 기존 플러그인의 config.yml을 그대로 덮어쓰지 말고 백업하여 새 설정으로 옮기세요.
 - 실제 서버에서 Vault 연동, 발행/환전, 인벤토리 경합 및 중복 환전 여부는 아직 검증되지 않았습니다. **운영 경제 서버에 즉시 적용하지 말고 테스트 서버에서 검증하세요.**
+
+## 빌드 검증 및 다운로드
+- Gradle 9.1.0 / Java 25 / Paper API 26.4.1.build.79-alpha / VaultAPI 1.7
+- `gradle clean build` 성공 (원본에는 자동화된 테스트 소스가 없어 test 태스크는 NO-SOURCE).
+- JAR 내부 plugin.yml, config.yml, Java 25 클래스 및 압축 무결성을 확인했습니다.
+- [컴파일된 JAR](dist/HoonCraftBill-Paper-2.0.1-26.4.1-alpha1.jar)
+- [SHA-256](dist/SHA256SUMS)
