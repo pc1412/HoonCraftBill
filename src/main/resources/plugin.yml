@@ -6,7 +6,7 @@ depend: [Vault]
 commands:
   bill:
     description: 지폐 발행과 관리
-    usage: /bill <금액|reload>
+    usage: /bill <금액|legacy|reload>
     aliases: [지폐]
 permissions:
   hooncraftbill.use:

@@ -5,3 +5,11 @@ ITEM: PAPER
 SETLORE: true
 # 발행 최대 금액. 경제 플러그인이 소수 단위를 허용하더라도 지폐는 정수 금액입니다.
 MAX_AMOUNT: 1000000000
+
+# 2015년 구형 지폐의 한시적 우클릭 환전. false이면 즉시 잠금.
+ALLOW_LEGACY_BILLS: true
+# 최초 허용 시점부터의 24시간 단위 일수. 이미 기록된 종료일은 바뀌지 않습니다.
+LEGACY_REDEEM_DAYS: 30
+# 빈 목록이면 기존 ITEMCODE(339/403) 또는 ITEM을 사용합니다.
+# 과거 여러 재료로 발행했다면 [PAPER, ENCHANTED_BOOK]처럼 명시하세요.
+LEGACY_ITEMS: []

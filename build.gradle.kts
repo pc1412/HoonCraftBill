@@ -1,6 +1,6 @@
 plugins { java }
 group = "net.hooncraft"
-version = "2.0.1-26.4.1-alpha1"
+version = "2.0.2-26.4.1-alpha1"
 repositories {
     mavenCentral()
     maven("https://repo.papermc.io/repository/maven-public/")
@@ -21,3 +21,13 @@ tasks.processResources {
     inputs.property("version", project.version)
     filesMatching("plugin.yml") { expand("version" to project.version) }
 }
+
+val legacyCompatibilityTest by tasks.registering(JavaExec::class) {
+    dependsOn(tasks.testClasses)
+    classpath = sourceSets["test"].runtimeClasspath
+    mainClass.set("net.hooncraft.hooncraftbill.LegacyCompatibilityTest")
+    javaLauncher.set(javaToolchains.launcherFor {
+        languageVersion.set(JavaLanguageVersion.of(25))
+    })
+}
+tasks.check { dependsOn(legacyCompatibilityTest) }
