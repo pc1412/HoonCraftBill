@@ -1,0 +1,7 @@
+# 원본 설정의 ITEMCODE: 339 는 PAPER에 대응합니다.
+# 최신 버전에서 숫자 아이템 ID는 사용할 수 없습니다.
+ITEM: PAPER
+# 원본 SETLORE=true는 발행자 표시를 뜻합니다.
+SETLORE: true
+# 발행 최대 금액. 경제 플러그인이 소수 단위를 허용하더라도 지폐는 정수 금액입니다.
+MAX_AMOUNT: 1000000000

@@ -1,0 +1,15 @@
+name: HoonCraftBill
+main: net.hooncraft.hooncraftbill.HoonCraftBill
+version: '${version}'
+api-version: '26.4.1'
+depend: [Vault]
+commands:
+  bill:
+    description: 지폐 발행과 관리
+    usage: /bill <금액|reload>
+    aliases: [지폐]
+permissions:
+  hooncraftbill.use:
+    default: true
+  hooncraftbill.admin:
+    default: op
