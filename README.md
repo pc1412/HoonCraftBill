@@ -3,10 +3,10 @@
 원본 `HoonCraftBill(1).jar`의 활성 메인 클래스 `RealHoon` 및 `Commands`, `EventListener` 바이트코드를 분석하여 기본 발행/우클릭 환전 기능을 새로 작성한 **시험용 호환성 프로젝트**입니다. 원본의 비활성 `Main` 클래스는 이식 대상에서 제외했습니다.
 
 ## 요구 사항
-- Paper 26.4.1 (API build 79-alpha), Java 25, Vault 및 Vault 호환 경제 제공 플러그인
+- Paper 26.4.1 (API build 79-alpha), Java 25, [VaultUnlocked 2.21.0](https://modrinth.com/plugin/vaultunlocked) 및 Vault 호환 경제 제공 플러그인
 - JDK 25 + Gradle 환경에서 `gradle build` (Gradle wrapper 미포함)
 - Gradle 빌드 결과: `build/libs/HoonCraftBill-Paper-2.0.1-26.4.1-alpha1.jar`
-- [GitHub Releases](https://github.com/pc1412/HoonCraftBill/releases)에서 JAR를 내려받아 테스트 서버의 `plugins/`에 설치하세요. Vault와 경제 제공 플러그인도 설치해야 합니다.
+- [GitHub Releases](https://github.com/pc1412/HoonCraftBill/releases)에서 JAR를 내려받아 테스트 서버의 `plugins/`에 설치하세요. VaultUnlocked와 경제 제공 플러그인도 설치해야 합니다.
 
 ## 명령어
 - `/bill 1000` 또는 `/지폐 1000`: 금액 출금 후 지폐 발행
@@ -22,8 +22,10 @@
 - 실제 서버에서 Vault 연동, 발행/환전, 인벤토리 경합 및 중복 환전 여부는 아직 검증되지 않았습니다. **운영 경제 서버에 즉시 적용하지 말고 테스트 서버에서 검증하세요.**
 
 ## 빌드 검증 및 다운로드
-- Gradle 9.1.0 / Java 25 / Paper API 26.4.1.build.79-alpha / VaultAPI 1.7
-- `gradle clean build` 성공 (원본에는 자동화된 테스트 소스가 없어 test 태스크는 NO-SOURCE).
+- Java 25 / Paper API 26.4.1.build.79-alpha / VaultUnlockedAPI 2.21
+- 최종 배포 JAR는 공식 VaultUnlockedAPI 2.21 JAR를 클래스패스에 둔 Java 25 `javac --release 25` 및 `jar` 명령으로 컴파일·패키징했습니다. Gradle 설정도 공식 API로 변경했습니다. 이전 VaultAPI 빌드에서는 Gradle 빌드가 성공했지만 최종 API 변경 후 Gradle 재실행은 완료하지 못했습니다. 자동화된 테스트 소스는 없습니다.
 - JAR 내부 plugin.yml, config.yml, Java 25 클래스 및 압축 무결성을 확인했습니다.
 - [컴파일된 JAR](dist/HoonCraftBill-Paper-2.0.1-26.4.1-alpha1.jar)
 - [SHA-256](dist/SHA256SUMS)
+
+컴파일 의존성은 공식 [VaultUnlockedAPI](https://github.com/TheNewEconomy/VaultUnlockedAPI) 2.21입니다. 기존 경제 제공 플러그인 호환성을 위해 클래식 `net.milkbowl.vault.economy` 인터페이스를 유지합니다. VaultUnlocked의 다중 통화 API로 전환한 것은 아닙니다. VaultUnlocked는 서버에서 별도로 설치해야 하며 이 JAR에는 포함하지 않습니다.

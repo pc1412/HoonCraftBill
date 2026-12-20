@@ -4,13 +4,15 @@ version = "2.0.1-26.4.1-alpha1"
 repositories {
     mavenCentral()
     maven("https://repo.papermc.io/repository/maven-public/")
-    maven("https://jitpack.io") { content { includeGroup("com.github.MilkBowl") } }
+    maven("https://repo.codemc.io/repository/creatorfromhell/") {
+        content { includeGroup("net.milkbowl.vault") }
+    }
 }
 dependencies {
     compileOnly("io.papermc.paper:paper-api:26.4.1.build.79-alpha")
-    compileOnly("com.github.MilkBowl:VaultAPI:1.7") {
-        // VaultAPI 1.7 pulls legacy Bukkit; Paper already provides the Bukkit API.
-        exclude(group = "org.bukkit", module = "bukkit")
+    compileOnly("net.milkbowl.vault:VaultUnlockedAPI:2.21") {
+        // VaultUnlocked is supplied by the server; Paper supplies Bukkit.
+        isTransitive = false
     }
 }
 java { toolchain.languageVersion.set(JavaLanguageVersion.of(25)) }
